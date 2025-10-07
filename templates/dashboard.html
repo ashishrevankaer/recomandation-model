@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        {% if results %}
+            <h1>Welcome, {{ results[0].Name }}!</h1>
+            <p class="intro">Here is your latest recommendation and submission history.</p>
+
+            <div class="result-card">
+                <h2>Your Latest Recommendation</h2>
+                <p class="prediction-text">{{ results[0].Recommended_Domain }}</p>
+                <p class="timestamp">Taken on: {{ results[0].Timestamp }}</p>
+            </div>
+
+            <div class="history-section">
+                <h2>Submission History</h2>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Recommended Domain</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td>{{ result.Timestamp }}</td>
+                            <td>{{ result.Recommended_Domain }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <h1>No Results Found</h1>
+            <p>We couldn't find any results associated with this email.</p>
+        {% endif %}
+
+        <a href="/" class="back-link">Take the Quiz Again</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain Recommendation Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Career Path Recommendation Quiz</h1>
+        <p class="intro">Answer the questions to get a personalized domain recommendation and see your dashboard.</p>
+        
+        <form id="quizForm">
+            <div id="personal-details">
+                <h3>First, a few details...</h3>
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Jane Doe" required>
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="e.g., jane.doe@example.com" required>
+            </div>
+
+            <div id="quiz-questions">
+                <!-- Questions will be dynamically inserted here by script.js -->
+            </div>
+        
+            <div id="additional-info">
+                 <h3>A Little More About You</h3>
+                 <label for="primary_interest">What area interests you most?</label>
+                 <select id="primary_interest" name="primary_interest" required>
+                     <option value="" disabled selected>Select an option</option>
+                     <option value="Development">Development</option>
+                     <option value="Data">Data</option>
+                     <option value="Infrastructure">Infrastructure</option>
+                     <option value="Security">Security</option>
+                     <option value="Design">Design</option>
+                 </select>
+
+                 <label for="years_experience">How many years of programming experience do you have?</label>
+                 <input type="number" id="years_experience" name="years_experience" min="0" max="20" value="0" required>
+            </div>
+
+            <button id="submitBtn">View My Dashboard</button>
+            <div id="loading" class="hidden">Processing your results...</div>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
