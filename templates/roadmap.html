@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Personalized Roadmap{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% if resources %}
+        <h1>Your Roadmap for <span class="highlight">{{ domain }}</span></h1>
+        <p class="intro">{{ resources.description }}</p>
+
+        <div class="roadmap-grid">
+            <div class="card">
+                <h3>Key Skills to Master</h3>
+                <ul class="skills-list">
+                    {% for skill in resources.skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Potential Job Titles</h3>
+                <ul class="jobs-list">
+                    {% for job in resources.jobs %}
+                        <li>{{ job }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="card resources-card">
+            <h2>Curated Learning Resources</h2>
+            {% for resource in resources.resources %}
+                <div class="resource-item">
+                    <h4><a href="{{ resource.link }}" target="_blank">{{ resource.name }}</a></h4>
+                    <p>{{ resource.summary }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="card resources-card">
+            <h2>Recommended YouTube Tutorials</h2>
+            <div class="tutorial-grid">
+                {% for tutorial in resources.tutorials %}
+                    <div class="tutorial-item">
+                         <a href="{{ tutorial.link }}" target="_blank">Watch: {{ tutorial.name }}</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% else %}
+        <h1>Your Roadmap Awaits!</h1>
+        <p>You haven't taken the quiz yet. Take the quiz to generate your personalized learning roadmap.</p>
+        <a href="{{ url_for('quiz') }}" class="hero-button">Take the Quiz Now</a>
+    {% endif %}
+</div>
+{% endblock %}

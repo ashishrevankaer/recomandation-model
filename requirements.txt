@@ -1,0 +1,17 @@
+# Flask and extensions for web framework, user sessions, and database
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.29
+
+# Core data science and machine learning libraries
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+xgboost==2.0.3
+
+# Utility for saving/loading model files
+joblib==1.4.2
+
+# Werkzeug is a dependency of Flask but good to have for password hashing
+Werkzeug==3.0.2

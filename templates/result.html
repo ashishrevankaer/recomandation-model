@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}Your Quiz Results{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Here are your results, {{ name }}!</h1>
+    <p class="intro">This is a temporary view. Sign up to save your results and get a personalized learning roadmap!</p>
+
+    <div class="signup-cta card">
+        <h2>Save Your Progress</h2>
+        <p>Create a free account to save your quiz history and unlock a detailed, step-by-step roadmap with curated resources for your recommended career path.</p>
+        <a href="{{ url_for('signup') }}" class="hero-button">Sign Up for Free</a>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="grid-left">
+            <div class="card">
+                <h2>Top 3 Recommendations</h2>
+                <ol class="recommendations-list">
+                    {% for rec in top_recommendations %}
+                    <li>
+                        <span class="domain-name">{{ rec.domain }}</span>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: {{ rec.score }}%;"></div>
+                        </div>
+                        <span class="score">{{ rec.score }}% Match</span>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+        <div class="grid-right">
+            <div class="card">
+                <h2>Your Strengths Analysis</h2>
+                <canvas id="strengthsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('quiz') }}" class="back-link">Take the Quiz Again</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const strengthsData = {{ strengths | tojson }};
+    const labels = Object.keys(strengthsData);
+    const dataPoints = Object.values(strengthsData);
+
+    const data = {
+        labels: labels,
+        datasets: [{
+            label: 'Your Score (out of 10)',
+            data: dataPoints,
+            fill: true,
+            backgroundColor: 'rgba(0, 123, 255, 0.2)',
+            borderColor: 'rgb(0, 123, 255)',
+        }]
+    };
+    const config = { type: 'radar', data: data, options: { scales: { r: { suggestedMin: 0, suggestedMax: 10 } } } };
+    const ctx = document.getElementById('strengthsChart');
+    if (ctx) { new Chart(ctx, config); }
+</script>
+{% endblock %}

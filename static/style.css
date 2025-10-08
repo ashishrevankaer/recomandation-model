@@ -1,17 +1,200 @@
+/* --- Global Styles & Font Import --- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: #f0f2f5;
     color: #333;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Align to top */
-    min-height: 100vh;
-    margin: 0;
-    padding: 30px 20px;
-    box-sizing: border-box;
+    line-height: 1.6;
 }
+
+main {
+    padding: 40px 20px;
+    width: 100%;
+}
+
+h1, h2, h3, h4 {
+    color: #1a2c50;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    background-color: #ffffff;
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a2c50;
+}
+.nav-brand:hover {
+    text-decoration: none;
+}
+
+.nav-links a {
+    color: #333;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.nav-links a.nav-button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.nav-links a.nav-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Homepage Styles --- */
+.hero-section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #ffffff;
+    max-width: 1200px;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero-section .subtitle {
+    font-size: 1.2rem;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.hero-button {
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.hero-button:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+}
+
+.features-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    text-align: left;
+}
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* --- Login & Signup Form Styles --- */
+.form-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.form-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #007bff, #0056b3);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.form-button:hover {
+    opacity: 0.9;
+}
+
 
 /* --- Quiz Container Styles --- */
 .quiz-container {
@@ -21,12 +204,7 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     width: 100%;
     max-width: 700px;
-}
-
-h1 {
-    color: #1a2c50;
-    text-align: center;
-    margin-bottom: 10px;
+    margin: auto;
 }
 
 .intro {
@@ -36,122 +214,201 @@ h1 {
     font-size: 1.1rem;
 }
 
-#personal-details, #additional-info {
-    margin: 30px 0;
-    padding-top: 20px;
-    border-top: 1px solid #e0e0e0;
-}
-
-h3 {
-    margin-bottom: 20px;
-    color: #333;
-}
-
-label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-}
-
-input[type="text"], input[type="email"], input[type="number"], select {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    margin-bottom: 20px;
-    box-sizing: border-box; /* Important for padding */
-}
-
 .question-block {
     margin-bottom: 25px;
     border-bottom: 1px solid #e0e0e0;
     padding-bottom: 20px;
 }
-.question-block p { font-weight: 500; font-size: 1.1rem; margin-bottom: 15px; }
+
+.question-block p {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
 
 .options label {
-    display: block; background-color: #f8f9fa; padding: 12px 18px;
-    border-radius: 8px; margin-bottom: 10px; cursor: pointer;
-    transition: background-color 0.2s, border-left 0.2s;
+    display: block;
+    background-color: #f8f9fa;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
     border-left: 4px solid transparent;
+    transition: all 0.2s;
 }
-.options label:hover { background-color: #e9ecef; }
-.options input[type="radio"] { display: none; }
-.options input[type="radio"]:checked + span { font-weight: 700; color: #007bff; }
-.options input[type="radio"]:checked ~ label, /* Modern browsers */
+
+.options label:hover {
+    background-color: #e9ecef;
+}
+
+.options input[type="radio"] {
+    display: none;
+}
+
 .options input[type="radio"]:checked + label {
-    background-color: #e7f3ff; border-left-color: #007bff;
+    background-color: #e7f3ff;
+    border-left-color: #007bff;
+    font-weight: 700;
+    color: #0056b3;
 }
 
 
-button {
-    width: 100%; padding: 15px;
-    background: linear-gradient(90deg, #007bff, #0056b3);
-    color: white; border: none; border-radius: 8px;
-    font-size: 1.1rem; font-weight: 700; cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
-}
-
-/* --- Dashboard Styles --- */
+/* --- Dashboard & Roadmap General Styles --- */
 .dashboard-container {
     background-color: #ffffff;
     padding: 40px;
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 800px;
+    max-width: 1100px;
+    margin: auto;
 }
 
-.result-card {
-    background: linear-gradient(135deg, #007bff, #0056b3);
-    color: white;
-    padding: 30px;
+.card {
+    background-color: #ffffff;
+    padding: 25px;
     border-radius: 12px;
-    text-align: center;
-    margin-bottom: 40px;
-}
-.result-card h2 {
-    margin: 0;
-    font-size: 1.2rem;
-    opacity: 0.9;
-}
-.result-card .prediction-text {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin: 10px 0;
-}
-.result-card .timestamp {
-    opacity: 0.8;
-    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e9ecef;
 }
 
-.history-section h2 {
-    text-align: center;
+.card h2 {
+    margin-top: 0;
     margin-bottom: 20px;
-    color: #333;
+    color: #1a2c50;
+    font-size: 1.4rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* --- Dashboard Specific Styles --- */
+.recommendations-list {
+    list-style: none;
+    padding: 0;
+}
+.recommendations-list li {
+    margin-bottom: 20px;
+}
+.domain-name {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.score {
+    font-size: 0.9rem;
+    color: #666;
+    float: right;
+}
+.progress-bar-container {
+    height: 10px;
+    background-color: #e9ecef;
+    border-radius: 5px;
+    width: 70%;
+    display: inline-block;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    border-radius: 5px;
+}
+
+.history-section {
+    margin-top: 30px;
 }
 
 .history-table {
     width: 100%;
     border-collapse: collapse;
 }
+
 .history-table th, .history-table td {
     padding: 15px;
     text-align: left;
     border-bottom: 1px solid #e0e0e0;
 }
+
 .history-table th {
     background-color: #f8f9fa;
     font-weight: 700;
 }
+
 .history-table tbody tr:hover {
     background-color: #f1f1f1;
 }
 
+/* --- Roadmap Specific Styles --- */
+.highlight {
+    color: #007bff;
+}
+
+.skills-list, .jobs-list {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.skills-list li, .jobs-list li {
+    background-color: #e7f3ff;
+    color: #0056b3;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.resources-card {
+    margin-top: 30px;
+}
+
+.resource-item {
+    border-bottom: 1px solid #e9ecef;
+    padding: 15px 0;
+}
+.resource-item:last-child {
+    border-bottom: none;
+}
+.resource-item h4 {
+    margin-bottom: 5px;
+}
+.resource-item p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.tutorial-item a {
+    display: block;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.tutorial-item a:hover {
+    text-decoration: none;
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+
+/* --- Utility & Responsive --- */
 .back-link {
     display: block;
     width: fit-content;
@@ -159,14 +416,34 @@ button:hover {
     padding: 10px 20px;
     background-color: #6c757d;
     color: white;
-    text-decoration: none;
     border-radius: 8px;
     transition: background-color 0.2s;
 }
 .back-link:hover {
     background-color: #5a6268;
+    text-decoration: none;
 }
-
-/* Utility */
 .hidden { display: none; }
 
+@media (max-width: 900px) {
+    .dashboard-grid, .roadmap-grid, .features-grid, .tutorial-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-links a {
+        margin-left: 15px;
+    }
+}
+/* --- Form Extras --- */
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border: 1px solid #f5c6cb;
+}
+
+.form-switch {
+    text-align: center;
+    margin-top: 20px;
+}

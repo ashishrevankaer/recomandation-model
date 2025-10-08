@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome to CareerPath AI{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Find Your Future in Tech</h1>
+    <p class="subtitle">Take our intelligent quiz to discover the career path that matches your skills and interests, and get a personalized learning roadmap.</p>
+    <a href="{{ url_for('quiz') }}" class="hero-button">Get Your Recommendation</a>
+</div>
+
+<div class="features-section">
+    <h2>How It Works</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>1. Take the Quiz</h3>
+            <p>Answer a series of questions designed to assess your strengths across key technical and soft-skill areas.</p>
+        </div>
+        <div class="feature-card">
+            <h3>2. Get Recommendations</h3>
+            <p>Our AI model analyzes your answers to suggest the top 3 tech domains that are the best fit for you.</p>
+        </div>
+        <div class="feature-card">
+            <h3>3. Follow Your Roadmap</h3>
+            <p>Sign up to receive a personalized roadmap with curated courses, tutorials, and resources to kickstart your journey.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

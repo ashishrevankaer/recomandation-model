@@ -3,46 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Dashboard</title>
+    <title>Your Personalized Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="dashboard-container">
-        {% if results %}
-            <h1>Welcome, {{ results[0].Name }}!</h1>
-            <p class="intro">Here is your latest recommendation and submission history.</p>
+        {% if top_recommendations %}
+            <h1>Welcome, {{ name }}!</h1>
+            <p class="intro">Here is your personalized career path analysis based on your latest quiz.</p>
 
-            <div class="result-card">
-                <h2>Your Latest Recommendation</h2>
-                <p class="prediction-text">{{ results[0].Recommended_Domain }}</p>
-                <p class="timestamp">Taken on: {{ results[0].Timestamp }}</p>
+            <div class="dashboard-grid">
+                <div class="grid-left">
+                    <div class="card">
+                        <h2>Top 3 Recommendations</h2>
+                        <ol class="recommendations-list">
+                            {% for rec in top_recommendations %}
+                            <li>
+                                <span class="domain-name">{{ rec.domain }}</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: {{ rec.score }}%;"></div>
+                                </div>
+                                <span class="score">{{ rec.score }}% Match</span>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+
+                    <div class="card">
+                        <h2>Your Strengths Analysis</h2>
+                        <canvas id="strengthsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid-right">
+                    <div class="card resources-card">
+                        {% if resources %}
+                            <h2>Next Steps for: <span class="highlight">{{ top_recommendations[0].domain }}</span></h2>
+                            <p class="description">{{ resources.description }}</p>
+
+                            <h3>Key Skills to Learn</h3>
+                            <ul class="skills-list">
+                                {% for skill in resources.skills %}
+                                    <li>{{ skill }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            <h3>Potential Job Titles</h3>
+                            <ul class="jobs-list">
+                                {% for job in resources.jobs %}
+                                    <li>{{ job }}</li>
+                                {% endfor %}
+                            </ul>
+                            
+                            <h3>Recommended Learning Resources</h3>
+                            <ul class="resources-list">
+                                {% for resource in resources.resources %}
+                                    <li><a href="{{ resource.link }}" target="_blank">{{ resource.name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <h2>Resources</h2>
+                            <p>Resources for the recommended domain could not be loaded.</p>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
 
-            <div class="history-section">
+            <div class="history-section card">
                 <h2>Submission History</h2>
                 <table class="history-table">
                     <thead>
                         <tr>
                             <th>Date & Time</th>
-                            <th>Recommended Domain</th>
+                            <th>Top Recommended Domain</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for result in results %}
+                        {% for item in history %}
                         <tr>
-                            <td>{{ result.Timestamp }}</td>
-                            <td>{{ result.Recommended_Domain }}</td>
+                            <td>{{ item.Timestamp }}</td>
+                            <td>{{ item.Recommended_Domain }}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
+
         {% else %}
             <h1>No Results Found</h1>
-            <p>We couldn't find any results associated with this email.</p>
+            <p>We couldn't find any results for this email. Please take the quiz first.</p>
         {% endif %}
 
         <a href="/" class="back-link">Take the Quiz Again</a>
     </div>
+
+    <script>
+        // Use the strengths data passed from Flask
+        const strengthsData = {{ strengths | tojson }};
+        const labels = Object.keys(strengthsData);
+        const dataPoints = Object.values(strengthsData);
+
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: 'Your Score (out of 10)',
+                data: dataPoints,
+                fill: true,
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                borderColor: 'rgb(0, 123, 255)',
+                pointBackgroundColor: 'rgb(0, 123, 255)',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: 'rgb(0, 123, 255)'
+            }]
+        };
+
+        const config = {
+            type: 'radar',
+            data: data,
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 10,
+                        pointLabels: {
+                            font: { size: 13 }
+                        },
+                        ticks: {
+                           backdropColor: 'rgba(255, 255, 255, 0.75)'
+                        }
+                    }
+                },
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                }
+            },
+        };
+
+        // Render the chart
+        const ctx = document.getElementById('strengthsChart');
+        if (ctx) {
+            new Chart(ctx, config);
+        }
+    </script>
 </body>
 </html>

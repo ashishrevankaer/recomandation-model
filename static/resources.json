@@ -1,0 +1,64 @@
+{
+    "Web Development": {
+        "description": "Web Developers build and maintain websites and web applications. It's a field that blends creativity with technical logic, involving front-end (user-facing) and back-end (server-side) work.",
+        "skills": ["HTML, CSS, JavaScript", "React, Angular, or Vue.js", "Node.js or Django", "Git Version Control", "API Design"],
+        "jobs": ["Front-End Developer", "Back-End Developer", "Full-Stack Developer", "UI/UX Engineer"],
+        "resources": [
+            { "name": "The Odin Project", "link": "https://www.theodinproject.com/", "summary": "A free, open-source curriculum for becoming a full-stack developer, focused on project-based learning." },
+            { "name": "freeCodeCamp", "link": "https://www.freecodecamp.org/learn/responsive-web-design/", "summary": "An interactive learning platform offering certifications in web development, data science, and more." }
+        ],
+        "tutorials": [
+            { "name": "Web Dev Simplified - Learn React In 30 Minutes", "link": "https://www.youtube.com/watch?v=SqcY0GlETPk" },
+            { "name": "Traversy Media - HTML Crash Course For Absolute Beginners", "link": "https://www.youtube.com/watch?v=salY_Sm6mv4" }
+        ]
+    },
+    "Data Science": {
+        "description": "Data Scientists use scientific methods, processes, algorithms, and systems to extract knowledge and insights from structured and unstructured data. It's a highly analytical and math-intensive field.",
+        "skills": ["Python (Pandas, NumPy)", "SQL and NoSQL Databases", "Statistics & Probability", "Machine Learning (Scikit-learn)", "Data Visualization (Matplotlib)"],
+        "jobs": ["Data Scientist", "Data Analyst", "Machine Learning Engineer", "Business Intelligence Analyst"],
+        "resources": [
+            { "name": "Kaggle Courses", "link": "https://www.kaggle.com/learn", "summary": "Bite-sized, practical courses on everything from Python and Pandas to deep learning and AI ethics." },
+            { "name": "Coursera - IBM Data Science Professional Certificate", "link": "https://www.coursera.org/professional-certificates/ibm-data-science", "summary": "A comprehensive, beginner-friendly program that covers the core concepts and tools of data science." }
+        ],
+        "tutorials": [
+            { "name": "freeCodeCamp - Data Science for Beginners", "link": "https://www.youtube.com/watch?v=ua-i_gu_8nA" },
+            { "name": "Krish Naik - Complete Machine Learning Playlist", "link": "https://www.youtube.com/watch?v=PPLop4L2eGk&list=PLZoTAELRMXVPBTrWtJp3_jvLzt4vjjVdp" }
+        ]
+    },
+    "Cloud & DevOps": {
+        "description": "DevOps engineers work with developers and IT staff to oversee code releases, combining an understanding of both engineering and coding to automate and streamline the development lifecycle.",
+        "skills": ["AWS, Azure, or GCP", "Docker & Kubernetes", "CI/CD Pipelines (Jenkins, GitLab)", "Infrastructure as Code (Terraform)", "Linux & Scripting (Bash)"],
+        "jobs": ["DevOps Engineer", "Cloud Architect", "Site Reliability Engineer (SRE)", "Release Manager"],
+        "resources": [
+            { "name": "AWS Skill Builder", "link": "https://explore.skillbuilder.aws/", "summary": "Official training and certification portal from Amazon Web Services, offering both free and paid courses." },
+            { "name": "KodeKloud", "link": "https://kodekloud.com/", "summary": "An interactive, hands-on learning platform focused on DevOps and cloud-native technologies like Docker and Kubernetes." }
+        ],
+        "tutorials": [
+            { "name": "TechWorld with Nana - DevOps Bootcamp", "link": "https://www.youtube.com/watch?v=j5ZSA_e-4wA" }
+        ]
+    },
+    "Cybersecurity": {
+        "description": "Cybersecurity professionals protect computer systems and networks from theft of or damage to their hardware, software, or electronic data, as well as from the disruption of the services they provide.",
+        "skills": ["Network Security", "Ethical Hacking", "Cryptography", "Security Information and Event Management (SIEM)", "Python for Security"],
+        "jobs": ["Security Analyst", "Penetration Tester", "Security Engineer", "Cryptographer"],
+        "resources": [
+            { "name": "TryHackMe", "link": "https://tryhackme.com/", "summary": "A gamified platform for learning cybersecurity through real-world scenarios and challenges." },
+            { "name": "Cybrary", "link": "https://www.cybrary.it/", "summary": "A cybersecurity and IT training platform offering a wide range of courses, from beginner to advanced levels." }
+        ],
+        "tutorials": [
+            { "name": "Professor Messer - CompTIA Security+ Full Course", "link": "https://www.youtube.com/watch?v=9Hd822O_V7w" }
+        ]
+    },
+    "UI/UX Design": {
+        "description": "UI/UX Designers focus on the user's experience and interaction with a product. UI (User Interface) is about the look, while UX (User Experience) is about the feel and usability.",
+        "skills": ["Figma or Adobe XD", "User Research", "Wireframing & Prototyping", "Information Architecture", "Usability Testing"],
+        "jobs": ["UI/UX Designer", "Product Designer", "Interaction Designer", "User Researcher"],
+        "resources": [
+            { "name": "Google UX Design Professional Certificate", "link": "https://www.coursera.org/professional-certificates/google-ux-design", "summary": "A comprehensive Coursera program covering all fundamentals of UX design, from ideation to high-fidelity prototypes." },
+            { "name": "Nielsen Norman Group", "link": "https://www.nngroup.com/", "summary": "A leading voice in the user experience field, providing groundbreaking research, articles, and reports." }
+        ],
+        "tutorials": [
+            { "name": "Figma - UI Design Tutorial for Beginners", "link": "https://www.youtube.com/watch?v=cKZEgtQU_wA" }
+        ]
+    }
+}
